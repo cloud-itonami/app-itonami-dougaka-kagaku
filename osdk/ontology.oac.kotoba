@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-dougaka-kagaku
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.dougakakagakuepisodepipeline.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-dougaka-kagaku")
+  (:iri-base "https://itonami.cloud/ns/dougaka-kagaku-episode-pipeline#")
+
+  (class :dougaka-kagaku-episode-pipeline/EpisodeTopic
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-kagaku-episode-pipeline/DomainGovernedArtifact])
+    (:primary-key :dougaka-kagaku-episode-pipeline/entityId)
+    (:required [:dougaka-kagaku-episode-pipeline/entityId :dougaka-kagaku-episode-pipeline/topicSlug :dougaka-kagaku-episode-pipeline/displayName :dougaka-kagaku-episode-pipeline/category :dougaka-kagaku-episode-pipeline/simStackUsed :dougaka-kagaku-episode-pipeline/isPublished :dougaka-kagaku-episode-pipeline/lastReviewedAt])
+    (:invariant "Every numerical claim in an EpisodeScript must carry provenanceKind in {:sim :constant :citation} and, if :sim, relativeError ≤ 0.02 against")
+    (:meaning "Invariant guard on numerical claims"))
+
+  (class :dougaka-kagaku-episode-pipeline/EpisodeScript
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-kagaku-episode-pipeline/DomainGovernedArtifact])
+    (:primary-key :dougaka-kagaku-episode-pipeline/entityId)
+    (:required [:dougaka-kagaku-episode-pipeline/entityId :dougaka-kagaku-episode-pipeline/scriptSlug :dougaka-kagaku-episode-pipeline/dialogueLines :dougaka-kagaku-episode-pipeline/claimCount :dougaka-kagaku-episode-pipeline/allClaimsVerified :dougaka-kagaku-episode-pipeline/draftedAt :dougaka-kagaku-episode-pipeline/finalizedAt])
+    (:invariant "A PublicationGate is publishable only when allChecksGreen is true AND humanApproved is true; auto-publish is forbidden.")
+    (:meaning "Publication readiness predicate"))
+
+  (class :dougaka-kagaku-episode-pipeline/NumericalClaim
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-kagaku-episode-pipeline/DomainGovernedArtifact])
+    (:primary-key :dougaka-kagaku-episode-pipeline/entityId)
+    (:required [:dougaka-kagaku-episode-pipeline/entityId :dougaka-kagaku-episode-pipeline/claimId :dougaka-kagaku-episode-pipeline/provenanceKind :dougaka-kagaku-episode-pipeline/claimedValue :dougaka-kagaku-episode-pipeline/claimedUnit :dougaka-kagaku-episode-pipeline/verifiedValue :dougaka-kagaku-episode-pipeline/relativeError])
+    (:invariant "BenchmarkLedgerEntry records are append-only; once written, no field may be mutated or deleted.")
+    (:meaning "Immutability constraint on benchmark data"))
+
+  (class :dougaka-kagaku-episode-pipeline/SimRun
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-kagaku-episode-pipeline/DomainGovernedArtifact])
+    (:primary-key :dougaka-kagaku-episode-pipeline/entityId)
+    (:required [:dougaka-kagaku-episode-pipeline/entityId :dougaka-kagaku-episode-pipeline/runId :dougaka-kagaku-episode-pipeline/solverModule :dougaka-kagaku-episode-pipeline/wallClockSeconds :dougaka-kagaku-episode-pipeline/datomCount :dougaka-kagaku-episode-pipeline/converged :dougaka-kagaku-episode-pipeline/executedAt])
+    (:invariant "All physical experiments in an episode must be kotoba-lang sim runs; no real-world physical experiment is permitted as a data source.")
+    (:meaning "Domain rule on experiment methodology"))
+
+  (class :dougaka-kagaku-episode-pipeline/BenchmarkLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-kagaku-episode-pipeline/DomainGovernedArtifact])
+    (:primary-key :dougaka-kagaku-episode-pipeline/entityId)
+    (:required [:dougaka-kagaku-episode-pipeline/entityId :dougaka-kagaku-episode-pipeline/ledgerId :dougaka-kagaku-episode-pipeline/solverModule :dougaka-kagaku-episode-pipeline/meshSize :dougaka-kagaku-episode-pipeline/throughputPerSecond :dougaka-kagaku-episode-pipeline/accuracyScore :dougaka-kagaku-episode-pipeline/applicable])
+    (:invariant "Final responsibility for factual accuracy rests with a human approver; the LLM is never the last word on any numerical claim.")
+    (:meaning "Accountability boundary"))
+
+  (class :dougaka-kagaku-episode-pipeline/PublicationGate
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-kagaku-episode-pipeline/DomainGovernedArtifact])
+    (:primary-key :dougaka-kagaku-episode-pipeline/entityId)
+    (:required [:dougaka-kagaku-episode-pipeline/entityId :dougaka-kagaku-episode-pipeline/gateId :dougaka-kagaku-episode-pipeline/allChecksGreen :dougaka-kagaku-episode-pipeline/humanApproved :dougaka-kagaku-episode-pipeline/approvedBy :dougaka-kagaku-episode-pipeline/approvedAt :dougaka-kagaku-episode-pipeline/blockedReason])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The deterministic gate that must pass (all checks green plus human approval) before an episode can be published."))
+
+  (relation :dougaka-kagaku-episode-pipeline/topicHasScript
+    (:from :dougaka-kagaku-episode-pipeline/EpisodeTopic)
+    (:to :dougaka-kagaku-episode-pipeline/EpisodeScript)
+    (:foreign-key :dougaka-kagaku-episode-pipeline/entityId))
+
+  (relation :dougaka-kagaku-episode-pipeline/scriptContainsClaim
+    (:from :dougaka-kagaku-episode-pipeline/EpisodeScript)
+    (:to :dougaka-kagaku-episode-pipeline/NumericalClaim)
+    (:foreign-key :dougaka-kagaku-episode-pipeline/entityId))
+
+  (relation :dougaka-kagaku-episode-pipeline/simRunProducesDatom
+    (:from :dougaka-kagaku-episode-pipeline/SimRun)
+    (:to :dougaka-kagaku-episode-pipeline/BenchmarkLedgerEntry)
+    (:foreign-key :dougaka-kagaku-episode-pipeline/entityId))
+
+  (relation :dougaka-kagaku-episode-pipeline/topicRequiresSimRun
+    (:from :dougaka-kagaku-episode-pipeline/EpisodeTopic)
+    (:to :dougaka-kagaku-episode-pipeline/SimRun)
+    (:foreign-key :dougaka-kagaku-episode-pipeline/entityId))
+
+  (relation :dougaka-kagaku-episode-pipeline/scriptGatedByPublication
+    (:from :dougaka-kagaku-episode-pipeline/EpisodeScript)
+    (:to :dougaka-kagaku-episode-pipeline/PublicationGate)
+    (:foreign-key :dougaka-kagaku-episode-pipeline/entityId))
+
+  (action :dougaka-kagaku-episode-pipeline/register-episode-topic
+    (:target :dougaka-kagaku-episode-pipeline/EpisodeTopic)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new episode topic record with slug, category, and planned sim stack."))
+
+  (action :dougaka-kagaku-episode-pipeline/verify-claim-provenance
+    (:target :dougaka-kagaku-episode-pipeline/NumericalClaim)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the provenance check (sim value match ≤2%, constant exact match, or citation human-verified) and set isVerified."))
+
+  (action :dougaka-kagaku-episode-pipeline/execute-sim-run
+    (:target :dougaka-kagaku-episode-pipeline/SimRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatch a kotoba-lang solver for the given topic and record wall-clock time, datom count, and convergence."))
+
+  (action :dougaka-kagaku-episode-pipeline/approve-publication-gate
+    (:target :dougaka-kagaku-episode-pipeline/PublicationGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record explicit human approval of the publication gate, setting humanApproved and approvedBy."))
+
+  (action :dougaka-kagaku-episode-pipeline/finalize-episode-script
+    (:target :dougaka-kagaku-episode-pipeline/EpisodeScript)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark the script as finalized, requiring allClaimsVerified to be true."))
+
+)
