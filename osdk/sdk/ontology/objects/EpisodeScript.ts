@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EpisodeTopic } from './EpisodeTopic.js';
 import type { NumericalClaim } from './NumericalClaim.js';
-import type { PublicationGate } from './PublicationGate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,23 +18,23 @@ import type {
 
 export namespace EpisodeScript {
   export type PropertyKeys =
-    | 'allClaimsVerified'
-    | 'claimCount'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dialogueLines'
-    | 'draftedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'finalizedAt'
     | 'governanceStatus'
-    | 'scriptSlug'
+    | 'isFinalized'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scriptVersion'
+    | 'totalDurationSeconds'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly claims: NumericalClaim.ObjectSet;
-    readonly publicationGates: PublicationGate.ObjectSet;
     readonly topic: $SingleLinkAccessor<EpisodeTopic>;
   }
 
@@ -43,33 +42,15 @@ export namespace EpisodeScript {
     /**
      *   property status: active
      *
-     *   display name: 'AllClaimsVerified'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allClaimsVerified: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ClaimCount'
-     */
-    readonly claimCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DialogueLines'
-     */
-    readonly dialogueLines: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DraftedAt'
-     */
-    readonly draftedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -103,9 +84,33 @@ export namespace EpisodeScript {
     /**
      *   property status: active
      *
-     *   display name: 'ScriptSlug'
+     *   display name: 'IsFinalized'
      */
-    readonly scriptSlug: $PropType['string'] | undefined;
+    readonly isFinalized: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScriptVersion'
+     */
+    readonly scriptVersion: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalDurationSeconds'
+     */
+    readonly totalDurationSeconds: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +153,7 @@ export interface EpisodeScript extends $ObjectTypeDefinition {
     strictProps: EpisodeScript.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EpisodeScript';
-    description: 'The L/R dialogue script for one episode, containing every numerical claim with mandatory provenance.';
+    description: 'The finalized script artifact for one episode, containing narration segments and embedded numerical claims.';
     displayName: 'Episode Script';
     icon: {
       type: 'blueprint';
@@ -157,14 +162,13 @@ export interface EpisodeScript extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       claims: $ObjectMetadata.Link<NumericalClaim, true>;
-      publicationGates: $ObjectMetadata.Link<PublicationGate, true>;
       topic: $ObjectMetadata.Link<EpisodeTopic, false>;
     };
     pluralDisplayName: '';
@@ -174,33 +178,15 @@ export interface EpisodeScript extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AllClaimsVerified'
+       *   display name: 'CanonicalTargetId'
        */
-      allClaimsVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ClaimCount'
-       */
-      claimCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DialogueLines'
-       */
-      dialogueLines: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DraftedAt'
-       */
-      draftedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,9 +220,33 @@ export interface EpisodeScript extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ScriptSlug'
+       *   display name: 'IsFinalized'
        */
-      scriptSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      isFinalized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScriptVersion'
+       */
+      scriptVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalDurationSeconds'
+       */
+      totalDurationSeconds: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

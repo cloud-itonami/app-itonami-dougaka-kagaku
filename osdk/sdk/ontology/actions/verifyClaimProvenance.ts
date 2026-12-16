@@ -11,23 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyClaimProvenance {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    claimedUnit: {
-      displayName: 'ClaimedUnit';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    claimedValue: {
-      displayName: 'ClaimedValue';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    claimId: {
-      displayName: 'ClaimId';
+    claimUnit: {
+      displayName: 'ClaimUnit';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    claimValue: {
+      displayName: 'ClaimValue';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,17 +59,29 @@ export namespace verifyClaimProvenance {
       nullable: false;
       type: 'string';
     };
-    provenanceKind: {
-      displayName: 'ProvenanceKind';
+    isVerified: {
+      displayName: 'IsVerified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    provenanceType: {
+      displayName: 'ProvenanceType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    relativeError: {
-      displayName: 'RelativeError';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,23 +95,23 @@ export namespace verifyClaimProvenance {
       nullable: false;
       type: 'string';
     };
-    verifiedValue: {
-      displayName: 'VerifiedValue';
+    verifiedBy: {
+      displayName: 'VerifiedBy';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
   };
 
   /**
-   * Run the provenance check (sim value match ≤2%, constant exact match, or citation human-verified) and set isVerified.
+   * Checks that a numerical claim's value matches its provenance source within the 2% relative error bound.
    */
   export interface Params {
-    readonly claimedUnit?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly claimedValue: ActionParam.PrimitiveType<'double'>;
+    readonly claimUnit: ActionParam.PrimitiveType<'string'>;
 
-    readonly claimId: ActionParam.PrimitiveType<'string'>;
+    readonly claimValue: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,21 +123,25 @@ export namespace verifyClaimProvenance {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly provenanceKind: ActionParam.PrimitiveType<'string'>;
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly relativeError?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly provenanceType: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verifiedValue?: ActionParam.PrimitiveType<'double'> | null;
+    readonly verifiedBy?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run the provenance check (sim value match ≤2%, constant exact match, or citation human-verified) and set isVerified.
+     * Checks that a numerical claim's value matches its provenance source within the 2% relative error bound.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyClaimProvenance.Params,
@@ -140,30 +156,32 @@ export namespace verifyClaimProvenance {
 }
 
 /**
- * Run the provenance check (sim value match ≤2%, constant exact match, or citation human-verified) and set isVerified.
+ * Checks that a numerical claim's value matches its provenance source within the 2% relative error bound.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [claimedUnit]
- * @param {ActionParam.PrimitiveType<"double">} claimedValue
- * @param {ActionParam.PrimitiveType<"string">} claimId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} claimUnit
+ * @param {ActionParam.PrimitiveType<"double">} claimValue
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} provenanceKind
- * @param {ActionParam.PrimitiveType<"double">} [relativeError]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} provenanceType
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} [verifiedValue]
+ * @param {ActionParam.PrimitiveType<"string">} [verifiedBy]
  */
 export interface verifyClaimProvenance extends ActionDefinition<verifyClaimProvenance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyClaimProvenance';
-    description: 'Run the provenance check (sim value match ≤2%, constant exact match, or citation human-verified) and set isVerified.';
+    description: "Checks that a numerical claim's value matches its provenance source within the 2% relative error bound.";
     displayName: 'Verify Claim Provenance';
     modifiedEntities: {
       NumericalClaim: {

@@ -2,7 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EpisodeScript } from './EpisodeScript.js';
-import type { SimRun } from './SimRun.js';
+import type { PublicationGate } from './PublicationGate.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,44 +20,41 @@ import type {
 
 export namespace EpisodeTopic {
   export type PropertyKeys =
-    | 'category'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'lastReviewedAt'
-    | 'simStackUsed'
-    | 'topicSlug'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'simStrategy'
+    | 'topicTitle'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly gates: PublicationGate.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly scripts: EpisodeScript.ObjectSet;
-    readonly simRuns: SimRun.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Category'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly category: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DisplayName'
-     */
-    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +82,39 @@ export namespace EpisodeTopic {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'IsActive'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastReviewedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastReviewedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SimStackUsed'
+     *   display name: 'RegisteredAt'
      */
-    readonly simStackUsed: $PropType['string'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TopicSlug'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly topicSlug: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SimStrategy'
+     */
+    readonly simStrategy: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TopicTitle'
+     */
+    readonly topicTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +157,7 @@ export interface EpisodeTopic extends $ObjectTypeDefinition {
     strictProps: EpisodeTopic.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EpisodeTopic';
-    description: 'A single science topic (e.g. double-pendulum, hyperloop-drag) that drives one episode of the channel.';
+    description: 'A registered science topic for a single episode, defining the subject matter and simulation strategy.';
     displayName: 'Episode Topic';
     icon: {
       type: 'blueprint';
@@ -155,14 +166,16 @@ export interface EpisodeTopic extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      gates: $ObjectMetadata.Link<PublicationGate, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       scripts: $ObjectMetadata.Link<EpisodeScript, true>;
-      simRuns: $ObjectMetadata.Link<SimRun, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,21 +184,15 @@ export interface EpisodeTopic extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Category'
+       *   display name: 'CanonicalTargetId'
        */
-      category: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DisplayName'
-       */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +220,39 @@ export interface EpisodeTopic extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'IsActive'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastReviewedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastReviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SimStackUsed'
+       *   display name: 'RegisteredAt'
        */
-      simStackUsed: $PropertyDef<'string', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TopicSlug'
+       *   display name: 'RepositoryAnchorId'
        */
-      topicSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SimStrategy'
+       */
+      simStrategy: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TopicTitle'
+       */
+      topicTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

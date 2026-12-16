@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerEpisodeTopic {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    category: {
-      displayName: 'Category';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -22,12 +22,6 @@ export namespace registerEpisodeTopic {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    displayName: {
-      displayName: 'DisplayName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,26 +47,38 @@ export namespace registerEpisodeTopic {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastReviewedAt: {
-      displayName: 'LastReviewedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    simStackUsed: {
-      displayName: 'SimStackUsed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    topicSlug: {
-      displayName: 'TopicSlug';
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    simStrategy: {
+      displayName: 'SimStrategy';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    topicTitle: {
+      displayName: 'TopicTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,14 +98,12 @@ export namespace registerEpisodeTopic {
   };
 
   /**
-   * Create a new episode topic record with slug, category, and planned sim stack.
+   * Registers a new science topic into the pipeline with its sim strategy and activates it.
    */
   export interface Params {
-    readonly category: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly displayName: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,13 +113,17 @@ export namespace registerEpisodeTopic {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastReviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly simStackUsed?: ActionParam.PrimitiveType<'string'> | null;
+    readonly registeredAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly topicSlug: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly simStrategy: ActionParam.PrimitiveType<'string'>;
+
+    readonly topicTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace registerEpisodeTopic {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new episode topic record with slug, category, and planned sim stack.
+     * Registers a new science topic into the pipeline with its sim strategy and activates it.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerEpisodeTopic.Params,
@@ -140,30 +148,31 @@ export namespace registerEpisodeTopic {
 }
 
 /**
- * Create a new episode topic record with slug, category, and planned sim stack.
+ * Registers a new science topic into the pipeline with its sim strategy and activates it.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} category
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastReviewedAt]
- * @param {ActionParam.PrimitiveType<"string">} [simStackUsed]
- * @param {ActionParam.PrimitiveType<"string">} topicSlug
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registeredAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} simStrategy
+ * @param {ActionParam.PrimitiveType<"string">} topicTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerEpisodeTopic extends ActionDefinition<registerEpisodeTopic.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerEpisodeTopic';
-    description: 'Create a new episode topic record with slug, category, and planned sim stack.';
+    description: 'Registers a new science topic into the pipeline with its sim strategy and activates it.';
     displayName: 'Register Episode Topic';
     modifiedEntities: {
       EpisodeTopic: {

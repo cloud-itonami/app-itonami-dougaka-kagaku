@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-dougaka-kagaku" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-dougaka-kagaku-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.dougakakagakuepisodepipeline" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.dougakakagakusimpipeline" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiDougakaKagaku" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Dougaka Kagaku Episode Pipeline" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the sim-first science-explanation video pipeline that enforces provenance on every numerical claim and gates publication through deterministic checks and human approval." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/dougaka-kagaku-episode-pipeline-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Dougaka Kagaku Sim-First Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Ontology governing the sim-first science-explanation episode pipeline where every numerical claim is provenance-verified against kotoba-lang simulation runs, constants, or citations before publication" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "dougakaKagakuSimPipelineToRepositoryAnchor",
+    "fromObject": "EpisodeTopic",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "dougakaKagakuSimPipelineToCanonicalParent",
+    "fromObject": "EpisodeTopic",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 2 as const;
+export const SDK_PACKAGE_NAME = "@itonami/dougaka-kagaku-sim-pipeline-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -29,20 +51,20 @@ export const ACTION_BINDINGS = {
     "objectType": "EpisodeTopic",
     "primaryKey": "entityId"
   },
-  "verify-claim-provenance": {
-    "objectType": "NumericalClaim",
+  "finalize-episode-script": {
+    "objectType": "EpisodeScript",
     "primaryKey": "entityId"
   },
   "execute-sim-run": {
     "objectType": "SimRun",
     "primaryKey": "entityId"
   },
-  "approve-publication-gate": {
-    "objectType": "PublicationGate",
+  "verify-claim-provenance": {
+    "objectType": "NumericalClaim",
     "primaryKey": "entityId"
   },
-  "finalize-episode-script": {
-    "objectType": "EpisodeScript",
+  "approve-publication-gate": {
+    "objectType": "PublicationGate",
     "primaryKey": "entityId"
   }
 } as const;

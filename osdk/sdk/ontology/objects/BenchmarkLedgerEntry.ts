@@ -17,19 +17,21 @@ import type {
 
 export namespace BenchmarkLedgerEntry {
   export type PropertyKeys =
-    | 'accuracyScore'
-    | 'applicable'
+    | 'applicabilityScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ledgerId'
-    | 'meshSize'
-    | 'solverModule'
-    | 'throughputPerSecond'
+    | 'ontologyVerificationState'
+    | 'peakMemoryMb'
+    | 'recordedAt'
+    | 'repositoryAnchorId'
+    | 'solverName'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'wallTimeSeconds';
 
   export interface Links {
     readonly simRun: $SingleLinkAccessor<SimRun>;
@@ -39,15 +41,15 @@ export namespace BenchmarkLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'AccuracyScore'
+     *   display name: 'ApplicabilityScore'
      */
-    readonly accuracyScore: $PropType['double'] | undefined;
+    readonly applicabilityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Applicable'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicable: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +83,33 @@ export namespace BenchmarkLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'LedgerId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ledgerId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeshSize'
+     *   display name: 'PeakMemoryMb'
      */
-    readonly meshSize: $PropType['integer'] | undefined;
+    readonly peakMemoryMb: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SolverModule'
+     *   display name: 'RecordedAt'
      */
-    readonly solverModule: $PropType['string'] | undefined;
+    readonly recordedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ThroughputPerSecond'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly throughputPerSecond: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SolverName'
+     */
+    readonly solverName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,6 +122,12 @@ export namespace BenchmarkLedgerEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WallTimeSeconds'
+     */
+    readonly wallTimeSeconds: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +158,7 @@ export interface BenchmarkLedgerEntry extends $ObjectTypeDefinition {
     strictProps: BenchmarkLedgerEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BenchmarkLedgerEntry';
-    description: 'An append-only datom recording sim performance and applicability for the kotoba-lang 3D sim stack.';
+    description: 'An append-only datom recording sim performance and applicability for the kotoba-lang benchmark bench.';
     displayName: 'Benchmark Ledger Entry';
     icon: {
       type: 'blueprint';
@@ -153,10 +167,10 @@ export interface BenchmarkLedgerEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       simRun: $ObjectMetadata.Link<SimRun, false>;
@@ -168,15 +182,15 @@ export interface BenchmarkLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AccuracyScore'
+       *   display name: 'ApplicabilityScore'
        */
-      accuracyScore: $PropertyDef<'double', 'nullable', 'single'>;
+      applicabilityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Applicable'
+       *   display name: 'CanonicalTargetId'
        */
-      applicable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +224,33 @@ export interface BenchmarkLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LedgerId'
+       *   display name: 'OntologyVerificationState'
        */
-      ledgerId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeshSize'
+       *   display name: 'PeakMemoryMb'
        */
-      meshSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      peakMemoryMb: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SolverModule'
+       *   display name: 'RecordedAt'
        */
-      solverModule: $PropertyDef<'string', 'nullable', 'single'>;
+      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ThroughputPerSecond'
+       *   display name: 'RepositoryAnchorId'
        */
-      throughputPerSecond: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SolverName'
+       */
+      solverName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,6 +263,12 @@ export interface BenchmarkLedgerEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WallTimeSeconds'
+       */
+      wallTimeSeconds: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.BenchmarkLedgerEntry';
     status: 'ACTIVE';

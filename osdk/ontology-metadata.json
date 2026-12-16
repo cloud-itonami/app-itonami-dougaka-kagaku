@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-publication-gate": {
       "apiName": "approve-publication-gate",
-      "description": "Record explicit human approval of the publication gate, setting humanApproved and approvedBy.",
+      "description": "Records explicit owner approval on the publication gate, enabling the final publish step.",
       "displayName": "Approve Publication Gate",
       "operations": [
         {
@@ -26,24 +26,15 @@
           },
           "description": "",
           "displayName": "ApprovedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "approvedBy": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ApprovedBy",
-          "required": false,
-          "typeClasses": []
-        },
-        "blockedReason": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BlockedReason",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -101,13 +92,13 @@
             }
           }
         },
-        "gateId": {
+        "gateStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GateId",
-          "required": true,
+          "displayName": "GateStatus",
+          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -145,13 +136,31 @@
             }
           }
         },
-        "humanApproved": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "ownerApproved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "HumanApproved",
+          "displayName": "OwnerApproved",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -178,8 +187,8 @@
     },
     "execute-sim-run": {
       "apiName": "execute-sim-run",
-      "description": "Dispatch a kotoba-lang solver for the given topic and record wall-clock time, datom count, and convergence.",
-      "displayName": "Execute Simulation Run",
+      "description": "Initiates a kotoba-lang solver execution and tracks its lifecycle from start to completion.",
+      "displayName": "Execute Sim Run",
       "operations": [
         {
           "objectTypeApiName": "SimRun",
@@ -187,13 +196,22 @@
         }
       ],
       "parameters": {
-        "converged": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Converged",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -203,15 +221,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "datomCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DatomCount",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -230,15 +239,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "executedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExecutedAt",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -303,21 +303,57 @@
             }
           }
         },
-        "runId": {
+        "isCompleted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCompleted",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RunId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "relativeErrorPercent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RelativeErrorPercent",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "solverStack": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SolverStack",
           "required": true,
           "typeClasses": []
         },
-        "solverModule": {
+        "startedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "SolverModule",
+          "displayName": "StartedAt",
           "required": true,
           "typeClasses": []
         },
@@ -338,15 +374,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "wallClockSeconds": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "WallClockSeconds",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.execute-sim-run",
@@ -354,7 +381,7 @@
     },
     "finalize-episode-script": {
       "apiName": "finalize-episode-script",
-      "description": "Mark the script as finalized, requiring allClaimsVerified to be true.",
+      "description": "Marks the script as finalized, incrementing version and recording the finalization timestamp.",
       "displayName": "Finalize Episode Script",
       "operations": [
         {
@@ -363,22 +390,13 @@
         }
       ],
       "parameters": {
-        "allClaimsVerified": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AllClaimsVerified",
+          "displayName": "CanonicalTargetId",
           "required": false,
-          "typeClasses": []
-        },
-        "claimCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ClaimCount",
-          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -388,24 +406,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "dialogueLines": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DialogueLines",
-          "required": true,
-          "typeClasses": []
-        },
-        "draftedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DraftedAt",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -459,7 +459,7 @@
           },
           "description": "",
           "displayName": "FinalizedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -497,13 +497,49 @@
             }
           }
         },
-        "scriptSlug": {
+        "isFinalized": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFinalized",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ScriptSlug",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scriptVersion": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ScriptVersion",
           "required": true,
+          "typeClasses": []
+        },
+        "totalDurationSeconds": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalDurationSeconds",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -530,7 +566,7 @@
     },
     "register-episode-topic": {
       "apiName": "register-episode-topic",
-      "description": "Create a new episode topic record with slug, category, and planned sim stack.",
+      "description": "Registers a new science topic into the pipeline with its sim strategy and activates it.",
       "displayName": "Register Episode Topic",
       "operations": [
         {
@@ -539,13 +575,13 @@
         }
       ],
       "parameters": {
-        "category": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Category",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -554,15 +590,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "displayName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisplayName",
           "required": true,
           "typeClasses": []
         },
@@ -646,39 +673,57 @@
             }
           }
         },
-        "isPublished": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPublished",
+          "displayName": "IsActive",
           "required": false,
           "typeClasses": []
         },
-        "lastReviewedAt": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastReviewedAt",
-          "required": false,
+          "displayName": "RegisteredAt",
+          "required": true,
           "typeClasses": []
         },
-        "simStackUsed": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SimStackUsed",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "topicSlug": {
+        "simStrategy": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TopicSlug",
+          "displayName": "SimStrategy",
+          "required": true,
+          "typeClasses": []
+        },
+        "topicTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TopicTitle",
           "required": true,
           "typeClasses": []
         },
@@ -706,7 +751,7 @@
     },
     "verify-claim-provenance": {
       "apiName": "verify-claim-provenance",
-      "description": "Run the provenance check (sim value match ≤2%, constant exact match, or citation human-verified) and set isVerified.",
+      "description": "Checks that a numerical claim's value matches its provenance source within the 2% relative error bound.",
       "displayName": "Verify Claim Provenance",
       "operations": [
         {
@@ -715,30 +760,30 @@
         }
       ],
       "parameters": {
-        "claimId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ClaimId",
-          "required": true,
-          "typeClasses": []
-        },
-        "claimedUnit": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ClaimedUnit",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "claimedValue": {
+        "claimUnit": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimUnit",
+          "required": true,
+          "typeClasses": []
+        },
+        "claimValue": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ClaimedValue",
+          "displayName": "ClaimValue",
           "required": true,
           "typeClasses": []
         },
@@ -831,21 +876,39 @@
             }
           }
         },
-        "provenanceKind": {
+        "isVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProvenanceKind",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "provenanceType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProvenanceType",
           "required": true,
           "typeClasses": []
         },
-        "relativeError": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RelativeError",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -867,12 +930,12 @@
           "required": true,
           "typeClasses": []
         },
-        "verifiedValue": {
+        "verifiedBy": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "VerifiedValue",
+          "displayName": "VerifiedBy",
           "required": false,
           "typeClasses": []
         }
@@ -883,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-dougaka-kagaku under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BenchmarkLedgerEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1006,7 +1061,7 @@
           "cardinality": "ONE",
           "displayName": "simRun",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SimRun.sim-run-produces-datom.BenchmarkLedgerEntry",
+          "linkTypeRid": "ri.SimRun.sim-run-recorded-in-ledger.BenchmarkLedgerEntry",
           "objectTypeApiName": "SimRun",
           "status": "ACTIVE"
         }
@@ -1015,7 +1070,7 @@
         "aliases": [],
         "apiName": "BenchmarkLedgerEntry",
         "datasources": [],
-        "description": "An append-only datom recording sim performance and applicability for the kotoba-lang 3D sim stack.",
+        "description": "An append-only datom recording sim performance and applicability for the kotoba-lang benchmark bench.",
         "displayName": "Benchmark Ledger Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1025,24 +1080,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "accuracyScore": {
+          "applicabilityScore": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "AccuracyScore",
-            "rid": "ri.BenchmarkLedgerEntry.accuracyScore",
+            "displayName": "ApplicabilityScore",
+            "rid": "ri.BenchmarkLedgerEntry.applicabilityScore",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "applicable": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Applicable",
-            "rid": "ri.BenchmarkLedgerEntry.applicable",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BenchmarkLedgerEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1109,48 +1164,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ledgerId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LedgerId",
-            "rid": "ri.BenchmarkLedgerEntry.ledgerId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BenchmarkLedgerEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "meshSize": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "MeshSize",
-            "rid": "ri.BenchmarkLedgerEntry.meshSize",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "solverModule": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SolverModule",
-            "rid": "ri.BenchmarkLedgerEntry.solverModule",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "throughputPerSecond": {
+          "peakMemoryMb": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ThroughputPerSecond",
-            "rid": "ri.BenchmarkLedgerEntry.throughputPerSecond",
+            "displayName": "PeakMemoryMb",
+            "rid": "ri.BenchmarkLedgerEntry.peakMemoryMb",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RecordedAt",
+            "rid": "ri.BenchmarkLedgerEntry.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BenchmarkLedgerEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "solverName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SolverName",
+            "rid": "ri.BenchmarkLedgerEntry.solverName",
             "status": {
               "type": "active"
             },
@@ -1180,6 +1247,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "wallTimeSeconds": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "WallTimeSeconds",
+            "rid": "ri.BenchmarkLedgerEntry.wallTimeSeconds",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.BenchmarkLedgerEntry",
@@ -1191,7 +1270,7 @@
     "EpisodeScript": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1215,21 +1294,13 @@
           "linkTypeRid": "ri.EpisodeScript.script-contains-claim.NumericalClaim",
           "objectTypeApiName": "NumericalClaim",
           "status": "ACTIVE"
-        },
-        {
-          "apiName": "publicationGates",
-          "cardinality": "MANY",
-          "displayName": "publicationGates",
-          "linkTypeRid": "ri.EpisodeScript.script-gated-by-publication.PublicationGate",
-          "objectTypeApiName": "PublicationGate",
-          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "EpisodeScript",
         "datasources": [],
-        "description": "The L/R dialogue script for one episode, containing every numerical claim with mandatory provenance.",
+        "description": "The finalized script artifact for one episode, containing narration segments and embedded numerical claims.",
         "displayName": "Episode Script",
         "icon": {
           "color": "#2D72D2",
@@ -1239,24 +1310,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "allClaimsVerified": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "AllClaimsVerified",
-            "rid": "ri.EpisodeScript.allClaimsVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "claimCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ClaimCount",
-            "rid": "ri.EpisodeScript.claimCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EpisodeScript.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1269,30 +1328,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.EpisodeScript.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dialogueLines": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DialogueLines",
-            "rid": "ri.EpisodeScript.dialogueLines",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "draftedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DraftedAt",
-            "rid": "ri.EpisodeScript.draftedAt",
             "status": {
               "type": "active"
             },
@@ -1359,12 +1394,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scriptSlug": {
+          "isFinalized": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsFinalized",
+            "rid": "ri.EpisodeScript.isFinalized",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ScriptSlug",
-            "rid": "ri.EpisodeScript.scriptSlug",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EpisodeScript.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EpisodeScript.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scriptVersion": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ScriptVersion",
+            "rid": "ri.EpisodeScript.scriptVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalDurationSeconds": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TotalDurationSeconds",
+            "rid": "ri.EpisodeScript.totalDurationSeconds",
             "status": {
               "type": "active"
             },
@@ -1405,7 +1488,7 @@
     "EpisodeTopic": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1422,11 +1505,29 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "simRuns",
+          "apiName": "gates",
           "cardinality": "MANY",
-          "displayName": "simRuns",
-          "linkTypeRid": "ri.EpisodeTopic.topic-requires-sim-run.SimRun",
-          "objectTypeApiName": "SimRun",
+          "displayName": "gates",
+          "linkTypeRid": "ri.EpisodeTopic.topic-gated-for-publication.PublicationGate",
+          "objectTypeApiName": "PublicationGate",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.dougaka-kagaku-sim-pipeline-to-repository-anchor.EpisodeTopic",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.dougaka-kagaku-sim-pipeline-to-canonical-parent.EpisodeTopic",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1434,7 +1535,7 @@
         "aliases": [],
         "apiName": "EpisodeTopic",
         "datasources": [],
-        "description": "A single science topic (e.g. double-pendulum, hyperloop-drag) that drives one episode of the channel.",
+        "description": "A registered science topic for a single episode, defining the subject matter and simulation strategy.",
         "displayName": "Episode Topic",
         "icon": {
           "color": "#2D72D2",
@@ -1444,12 +1545,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "category": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Category",
-            "rid": "ri.EpisodeTopic.category",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EpisodeTopic.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1462,18 +1563,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.EpisodeTopic.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "displayName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DisplayName",
-            "rid": "ri.EpisodeTopic.displayName",
             "status": {
               "type": "active"
             },
@@ -1528,48 +1617,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.EpisodeTopic.isPublished",
+            "displayName": "IsActive",
+            "rid": "ri.EpisodeTopic.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastReviewedAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EpisodeTopic.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastReviewedAt",
-            "rid": "ri.EpisodeTopic.lastReviewedAt",
+            "displayName": "RegisteredAt",
+            "rid": "ri.EpisodeTopic.registeredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "simStackUsed": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SimStackUsed",
-            "rid": "ri.EpisodeTopic.simStackUsed",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EpisodeTopic.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "topicSlug": {
+          "simStrategy": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TopicSlug",
-            "rid": "ri.EpisodeTopic.topicSlug",
+            "displayName": "SimStrategy",
+            "rid": "ri.EpisodeTopic.simStrategy",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "topicTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TopicTitle",
+            "rid": "ri.EpisodeTopic.topicTitle",
             "status": {
               "type": "active"
             },
@@ -1610,7 +1723,7 @@
     "NumericalClaim": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1626,13 +1739,21 @@
           "linkTypeRid": "ri.EpisodeScript.script-contains-claim.NumericalClaim",
           "objectTypeApiName": "EpisodeScript",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceRuns",
+          "cardinality": "MANY",
+          "displayName": "sourceRuns",
+          "linkTypeRid": "ri.NumericalClaim.claim-provenance-from-run.SimRun",
+          "objectTypeApiName": "SimRun",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "NumericalClaim",
         "datasources": [],
-        "description": "A single numerical assertion within a script, with enforced provenance from sim, constant, or citation.",
+        "description": "A single numerical assertion within a script, with enforced provenance from sim, constant, or citation sources.",
         "displayName": "Numerical Claim",
         "icon": {
           "color": "#2D72D2",
@@ -1642,36 +1763,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "claimId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClaimId",
-            "rid": "ri.NumericalClaim.claimId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NumericalClaim.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "claimedUnit": {
+          "claimUnit": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClaimedUnit",
-            "rid": "ri.NumericalClaim.claimedUnit",
+            "displayName": "ClaimUnit",
+            "rid": "ri.NumericalClaim.claimUnit",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "claimedValue": {
+          "claimValue": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ClaimedValue",
-            "rid": "ri.NumericalClaim.claimedValue",
+            "displayName": "ClaimValue",
+            "rid": "ri.NumericalClaim.claimValue",
             "status": {
               "type": "active"
             },
@@ -1738,24 +1859,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "provenanceKind": {
+          "isVerified": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ProvenanceKind",
-            "rid": "ri.NumericalClaim.provenanceKind",
+            "displayName": "IsVerified",
+            "rid": "ri.NumericalClaim.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "relativeError": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "RelativeError",
-            "rid": "ri.NumericalClaim.relativeError",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NumericalClaim.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "provenanceType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProvenanceType",
+            "rid": "ri.NumericalClaim.provenanceType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NumericalClaim.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1786,12 +1931,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verifiedValue": {
+          "verifiedBy": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "VerifiedValue",
-            "rid": "ri.NumericalClaim.verifiedValue",
+            "displayName": "VerifiedBy",
+            "rid": "ri.NumericalClaim.verifiedBy",
             "status": {
               "type": "active"
             },
@@ -1808,7 +1953,7 @@
     "PublicationGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1817,12 +1962,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "script",
+          "apiName": "topic",
           "cardinality": "ONE",
-          "displayName": "script",
+          "displayName": "topic",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EpisodeScript.script-gated-by-publication.PublicationGate",
-          "objectTypeApiName": "EpisodeScript",
+          "linkTypeRid": "ri.EpisodeTopic.topic-gated-for-publication.PublicationGate",
+          "objectTypeApiName": "EpisodeTopic",
           "status": "ACTIVE"
         }
       ],
@@ -1830,7 +1975,7 @@
         "aliases": [],
         "apiName": "PublicationGate",
         "datasources": [],
-        "description": "The deterministic gate that must pass (all checks green plus human approval) before an episode can be published.",
+        "description": "A deterministic gate requiring all checks green plus explicit owner approval before an episode can be published.",
         "displayName": "Publication Gate",
         "icon": {
           "color": "#2D72D2",
@@ -1864,24 +2009,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "approvedBy": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ApprovedBy",
-            "rid": "ri.PublicationGate.approvedBy",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "blockedReason": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "BlockedReason",
-            "rid": "ri.PublicationGate.blockedReason",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublicationGate.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1936,12 +2069,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateId": {
+          "gateStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GateId",
-            "rid": "ri.PublicationGate.gateId",
+            "displayName": "GateStatus",
+            "rid": "ri.PublicationGate.gateStatus",
             "status": {
               "type": "active"
             },
@@ -1960,12 +2093,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "humanApproved": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublicationGate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ownerApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "HumanApproved",
-            "rid": "ri.PublicationGate.humanApproved",
+            "displayName": "OwnerApproved",
+            "rid": "ri.PublicationGate.ownerApproved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublicationGate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2006,7 +2163,7 @@
     "SimRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2015,20 +2172,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "ledgerEntries",
-          "cardinality": "MANY",
-          "displayName": "ledgerEntries",
-          "linkTypeRid": "ri.SimRun.sim-run-produces-datom.BenchmarkLedgerEntry",
-          "objectTypeApiName": "BenchmarkLedgerEntry",
+          "apiName": "claim",
+          "cardinality": "ONE",
+          "displayName": "claim",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.NumericalClaim.claim-provenance-from-run.SimRun",
+          "objectTypeApiName": "NumericalClaim",
           "status": "ACTIVE"
         },
         {
-          "apiName": "topic",
-          "cardinality": "ONE",
-          "displayName": "topic",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EpisodeTopic.topic-requires-sim-run.SimRun",
-          "objectTypeApiName": "EpisodeTopic",
+          "apiName": "ledgerEntries",
+          "cardinality": "MANY",
+          "displayName": "ledgerEntries",
+          "linkTypeRid": "ri.SimRun.sim-run-recorded-in-ledger.BenchmarkLedgerEntry",
+          "objectTypeApiName": "BenchmarkLedgerEntry",
           "status": "ACTIVE"
         }
       ],
@@ -2036,7 +2193,7 @@
         "aliases": [],
         "apiName": "SimRun",
         "datasources": [],
-        "description": "A single execution of a kotoba-lang solver (CFD, structural, orbital, numerical) producing benchmark datoms.",
+        "description": "A single kotoba-lang solver execution producing benchmark datoms and numerical results.",
         "displayName": "Simulation Run",
         "icon": {
           "color": "#2D72D2",
@@ -2046,12 +2203,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "converged": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Converged",
-            "rid": "ri.SimRun.converged",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SimRun.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.SimRun.completedAt",
             "status": {
               "type": "active"
             },
@@ -2064,18 +2233,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.SimRun.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "datomCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DatomCount",
-            "rid": "ri.SimRun.datomCount",
             "status": {
               "type": "active"
             },
@@ -2106,18 +2263,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ExecutedAt",
-            "rid": "ri.SimRun.executedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2142,24 +2287,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runId": {
+          "isCompleted": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "RunId",
-            "rid": "ri.SimRun.runId",
+            "displayName": "IsCompleted",
+            "rid": "ri.SimRun.isCompleted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "solverModule": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SolverModule",
-            "rid": "ri.SimRun.solverModule",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SimRun.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "relativeErrorPercent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RelativeErrorPercent",
+            "rid": "ri.SimRun.relativeErrorPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SimRun.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "solverStack": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SolverStack",
+            "rid": "ri.SimRun.solverStack",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.SimRun.startedAt",
             "status": {
               "type": "active"
             },
@@ -2189,18 +2382,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "wallClockSeconds": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "WallClockSeconds",
-            "rid": "ri.SimRun.wallClockSeconds",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SimRun",
@@ -2208,54 +2389,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "dougakaKagakuSimPipelineGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "dougakaKagakuSimPipelineGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.dougaka-kagaku-sim-pipeline-to-repository-anchor.EpisodeTopic",
+          "objectTypeApiName": "EpisodeTopic",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "dougakaKagakuSimPipelineDomainItems",
+          "cardinality": "MANY",
+          "displayName": "dougakaKagakuSimPipelineDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.dougaka-kagaku-sim-pipeline-to-canonical-parent.EpisodeTopic",
+          "objectTypeApiName": "EpisodeTopic",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiDougakaKagaku",
-    "description": "Ontology for the sim-first science-explanation video pipeline that enforces provenance on every numerical claim and gates publication through deterministic checks and human approval.",
-    "displayName": "Dougaka Kagaku Episode Pipeline",
+    "description": "Ontology governing the sim-first science-explanation episode pipeline where every numerical claim is provenance-verified against kotoba-lang simulation runs, constants, or citations before publication",
+    "displayName": "Dougaka Kagaku Sim-First Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-dougaka-kagaku-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EpisodeScript } from './EpisodeScript.js';
+import type { EpisodeTopic } from './EpisodeTopic.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,20 +19,21 @@ export namespace PublicationGate {
   export type PropertyKeys =
     | 'allChecksGreen'
     | 'approvedAt'
-    | 'approvedBy'
-    | 'blockedReason'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'gateId'
+    | 'gateStatus'
     | 'governanceStatus'
-    | 'humanApproved'
+    | 'ontologyVerificationState'
+    | 'ownerApproved'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly script: $SingleLinkAccessor<EpisodeScript>;
+    readonly topic: $SingleLinkAccessor<EpisodeTopic>;
   }
 
   export interface Props {
@@ -51,15 +52,9 @@ export namespace PublicationGate {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovedBy'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvedBy: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BlockedReason'
-     */
-    readonly blockedReason: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +82,9 @@ export namespace PublicationGate {
     /**
      *   property status: active
      *
-     *   display name: 'GateId'
+     *   display name: 'GateStatus'
      */
-    readonly gateId: $PropType['string'] | undefined;
+    readonly gateStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +94,21 @@ export namespace PublicationGate {
     /**
      *   property status: active
      *
-     *   display name: 'HumanApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly humanApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OwnerApproved'
+     */
+    readonly ownerApproved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +151,7 @@ export interface PublicationGate extends $ObjectTypeDefinition {
     strictProps: PublicationGate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PublicationGate';
-    description: 'The deterministic gate that must pass (all checks green plus human approval) before an episode can be published.';
+    description: 'A deterministic gate requiring all checks green plus explicit owner approval before an episode can be published.';
     displayName: 'Publication Gate';
     icon: {
       type: 'blueprint';
@@ -153,13 +160,13 @@ export interface PublicationGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      script: $ObjectMetadata.Link<EpisodeScript, false>;
+      topic: $ObjectMetadata.Link<EpisodeTopic, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -180,15 +187,9 @@ export interface PublicationGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovedBy'
+       *   display name: 'CanonicalTargetId'
        */
-      approvedBy: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BlockedReason'
-       */
-      blockedReason: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,9 +217,9 @@ export interface PublicationGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateId'
+       *   display name: 'GateStatus'
        */
-      gateId: $PropertyDef<'string', 'nullable', 'single'>;
+      gateStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +229,21 @@ export interface PublicationGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HumanApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      humanApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OwnerApproved'
+       */
+      ownerApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
