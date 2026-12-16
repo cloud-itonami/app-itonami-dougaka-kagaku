@@ -11,34 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace finalizeEpisodeScript {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allClaimsVerified: {
-      displayName: 'AllClaimsVerified';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    claimCount: {
-      displayName: 'ClaimCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    dialogueLines: {
-      displayName: 'DialogueLines';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    draftedAt: {
-      displayName: 'DraftedAt';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -62,7 +44,7 @@ export namespace finalizeEpisodeScript {
     finalizedAt: {
       displayName: 'FinalizedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     governanceStatus: {
@@ -71,11 +53,35 @@ export namespace finalizeEpisodeScript {
       nullable: false;
       type: 'string';
     };
-    scriptSlug: {
-      displayName: 'ScriptSlug';
+    isFinalized: {
+      displayName: 'IsFinalized';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scriptVersion: {
+      displayName: 'ScriptVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    totalDurationSeconds: {
+      displayName: 'TotalDurationSeconds';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,18 +98,12 @@ export namespace finalizeEpisodeScript {
   };
 
   /**
-   * Mark the script as finalized, requiring allClaimsVerified to be true.
+   * Marks the script as finalized, incrementing version and recording the finalization timestamp.
    */
   export interface Params {
-    readonly allClaimsVerified?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly claimCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly dialogueLines: ActionParam.PrimitiveType<'integer'>;
-
-    readonly draftedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,11 +111,19 @@ export namespace finalizeEpisodeScript {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly finalizedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly finalizedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly scriptSlug: ActionParam.PrimitiveType<'string'>;
+    readonly isFinalized: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scriptVersion: ActionParam.PrimitiveType<'integer'>;
+
+    readonly totalDurationSeconds?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace finalizeEpisodeScript {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark the script as finalized, requiring allClaimsVerified to be true.
+     * Marks the script as finalized, incrementing version and recording the finalization timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: finalizeEpisodeScript.Params,
@@ -140,30 +148,31 @@ export namespace finalizeEpisodeScript {
 }
 
 /**
- * Mark the script as finalized, requiring allClaimsVerified to be true.
+ * Marks the script as finalized, incrementing version and recording the finalization timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [allClaimsVerified]
- * @param {ActionParam.PrimitiveType<"integer">} claimCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} dialogueLines
- * @param {ActionParam.PrimitiveType<"timestamp">} [draftedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [finalizedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} finalizedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} scriptSlug
+ * @param {ActionParam.PrimitiveType<"boolean">} isFinalized
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} scriptVersion
+ * @param {ActionParam.PrimitiveType<"double">} [totalDurationSeconds]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface finalizeEpisodeScript extends ActionDefinition<finalizeEpisodeScript.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'finalizeEpisodeScript';
-    description: 'Mark the script as finalized, requiring allClaimsVerified to be true.';
+    description: 'Marks the script as finalized, incrementing version and recording the finalization timestamp.';
     displayName: 'Finalize Episode Script';
     modifiedEntities: {
       EpisodeScript: {

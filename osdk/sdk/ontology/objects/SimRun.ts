@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { NumericalClaim } from './NumericalClaim.js';
 import type { BenchmarkLedgerEntry } from './BenchmarkLedgerEntry.js';
-import type { EpisodeTopic } from './EpisodeTopic.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,44 +18,46 @@ import type {
 
 export namespace SimRun {
   export type PropertyKeys =
-    | 'converged'
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
-    | 'datomCount'
     | 'egressPermitted'
     | 'entityId'
-    | 'executedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'runId'
-    | 'solverModule'
+    | 'isCompleted'
+    | 'ontologyVerificationState'
+    | 'relativeErrorPercent'
+    | 'repositoryAnchorId'
+    | 'solverStack'
+    | 'startedAt'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'wallClockSeconds';
+    | 'validationDigest';
 
   export interface Links {
+    readonly claim: $SingleLinkAccessor<NumericalClaim>;
     readonly ledgerEntries: BenchmarkLedgerEntry.ObjectSet;
-    readonly topic: $SingleLinkAccessor<EpisodeTopic>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Converged'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly converged: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatomCount'
-     */
-    readonly datomCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -71,12 +73,6 @@ export namespace SimRun {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutedAt'
-     */
-    readonly executedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -89,15 +85,39 @@ export namespace SimRun {
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'IsCompleted'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly isCompleted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SolverModule'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly solverModule: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RelativeErrorPercent'
+     */
+    readonly relativeErrorPercent: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SolverStack'
+     */
+    readonly solverStack: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -110,12 +130,6 @@ export namespace SimRun {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WallClockSeconds'
-     */
-    readonly wallClockSeconds: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,7 +160,7 @@ export interface SimRun extends $ObjectTypeDefinition {
     strictProps: SimRun.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SimRun';
-    description: 'A single execution of a kotoba-lang solver (CFD, structural, orbital, numerical) producing benchmark datoms.';
+    description: 'A single kotoba-lang solver execution producing benchmark datoms and numerical results.';
     displayName: 'Simulation Run';
     icon: {
       type: 'blueprint';
@@ -155,14 +169,14 @@ export interface SimRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      claim: $ObjectMetadata.Link<NumericalClaim, false>;
       ledgerEntries: $ObjectMetadata.Link<BenchmarkLedgerEntry, true>;
-      topic: $ObjectMetadata.Link<EpisodeTopic, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,21 +185,21 @@ export interface SimRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Converged'
+       *   display name: 'CanonicalTargetId'
        */
-      converged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatomCount'
-       */
-      datomCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,12 +215,6 @@ export interface SimRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutedAt'
-       */
-      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -219,15 +227,39 @@ export interface SimRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'IsCompleted'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SolverModule'
+       *   display name: 'OntologyVerificationState'
        */
-      solverModule: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RelativeErrorPercent'
+       */
+      relativeErrorPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SolverStack'
+       */
+      solverStack: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,12 +272,6 @@ export interface SimRun extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WallClockSeconds'
-       */
-      wallClockSeconds: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.SimRun';
     status: 'ACTIVE';

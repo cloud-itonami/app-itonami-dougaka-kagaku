@@ -14,7 +14,9 @@ export {
   BenchmarkLedgerEntry,
   EpisodeScript,
   EpisodeTopic,
+  RepositoryAnchor,
   NumericalClaim,
+  SekaiShushuDomain,
   PublicationGate,
   SimRun,
 } from './ontology/objects.js';

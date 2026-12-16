@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-dougaka-kagaku
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.dougakakagakusimpipeline.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-dougaka-kagaku")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7570)
+    (:md/sha256 "9676177e7c77f7aea09a9e4ad0aa9485de13beffea26979f88b758db0f32dba9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/bmc-lean-loop-log.md")
+    (:md/role :doc)
+    (:md/bytes 83050)
+    (:md/sha256 "190ca7e4cdd960793a836503090b81ab91423398cb703ecc10def2f380879de3"))
+
+)

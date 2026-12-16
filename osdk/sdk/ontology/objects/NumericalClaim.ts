@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EpisodeScript } from './EpisodeScript.js';
+import type { SimRun } from './SimRun.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,43 +18,46 @@ import type {
 
 export namespace NumericalClaim {
   export type PropertyKeys =
-    | 'claimedUnit'
-    | 'claimedValue'
-    | 'claimId'
+    | 'canonicalTargetId'
+    | 'claimUnit'
+    | 'claimValue'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'provenanceKind'
-    | 'relativeError'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'provenanceType'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verifiedValue';
+    | 'verifiedBy';
 
   export interface Links {
     readonly script: $SingleLinkAccessor<EpisodeScript>;
+    readonly sourceRuns: SimRun.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClaimedUnit'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly claimedUnit: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClaimedValue'
+     *   display name: 'ClaimUnit'
      */
-    readonly claimedValue: $PropType['double'] | undefined;
+    readonly claimUnit: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClaimId'
+     *   display name: 'ClaimValue'
      */
-    readonly claimId: $PropType['string'] | undefined;
+    readonly claimValue: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -87,15 +91,27 @@ export namespace NumericalClaim {
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceKind'
+     *   display name: 'IsVerified'
      */
-    readonly provenanceKind: $PropType['string'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelativeError'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly relativeError: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProvenanceType'
+     */
+    readonly provenanceType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,9 +127,9 @@ export namespace NumericalClaim {
     /**
      *   property status: active
      *
-     *   display name: 'VerifiedValue'
+     *   display name: 'VerifiedBy'
      */
-    readonly verifiedValue: $PropType['double'] | undefined;
+    readonly verifiedBy: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +160,7 @@ export interface NumericalClaim extends $ObjectTypeDefinition {
     strictProps: NumericalClaim.StrictProps;
     requiredProps: 'entityId';
     apiName: 'NumericalClaim';
-    description: 'A single numerical assertion within a script, with enforced provenance from sim, constant, or citation.';
+    description: 'A single numerical assertion within a script, with enforced provenance from sim, constant, or citation sources.';
     displayName: 'Numerical Claim';
     icon: {
       type: 'blueprint';
@@ -153,13 +169,14 @@ export interface NumericalClaim extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       script: $ObjectMetadata.Link<EpisodeScript, false>;
+      sourceRuns: $ObjectMetadata.Link<SimRun, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,21 +185,21 @@ export interface NumericalClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ClaimedUnit'
+       *   display name: 'CanonicalTargetId'
        */
-      claimedUnit: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClaimedValue'
+       *   display name: 'ClaimUnit'
        */
-      claimedValue: $PropertyDef<'double', 'nullable', 'single'>;
+      claimUnit: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClaimId'
+       *   display name: 'ClaimValue'
        */
-      claimId: $PropertyDef<'string', 'nullable', 'single'>;
+      claimValue: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,15 +233,27 @@ export interface NumericalClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceKind'
+       *   display name: 'IsVerified'
        */
-      provenanceKind: $PropertyDef<'string', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelativeError'
+       *   display name: 'OntologyVerificationState'
        */
-      relativeError: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProvenanceType'
+       */
+      provenanceType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,9 +269,9 @@ export interface NumericalClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerifiedValue'
+       *   display name: 'VerifiedBy'
        */
-      verifiedValue: $PropertyDef<'double', 'nullable', 'single'>;
+      verifiedBy: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.NumericalClaim';
     status: 'ACTIVE';
